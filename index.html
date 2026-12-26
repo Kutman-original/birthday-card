@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>С днём рождения!Гаалдыр</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      color: #f8f5ff;
+      background: linear-gradient(180deg, #6d28d9 0%, #3b0764 45%, #0f071f 80%, #05020a 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Слой со звёздами */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      background: #ffffff;
+      border-radius: 50%;
+      opacity: 0.2;
+      animation: twinkle var(--duration) ease-in-out infinite;
+      animation-delay: var(--delay);
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.15; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.3); box-shadow: 0 0 8px rgba(255, 255, 255, 0.9); }
+    }
+
+    /* Основной контент */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 20px 80px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, #ffffff, #e9d5ff, #c084fc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: #e9d5ff;
+      margin-bottom: 36px;
+      opacity: 0.9;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 28px 24px;
+      margin-bottom: 40px;
+      text-align: left;
+      line-height: 1.7;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .card h2 {
+      font-size: 1.4rem;
+      margin-bottom: 14px;
+      color: #f3e8ff;
+    }
+
+    .wishes {
+      list-style: none;
+      margin-top: 12px;
+    }
+
+    .wishes li {
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .wishes li:last-child {
+      border-bottom: none;
+    }
+
+    /* Переключатель фото */
+    .tabs {
+      display: inline-flex;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 6px;
+      border-radius: 999px;
+      margin-bottom: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: #e9d5ff;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .tab-btn.active {
+      background: #9333ea;
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(147, 51, 234, 0.6);
+    }
+
+    /* Галерея */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .gallery.hidden {
+      display: none;
+    }
+
+    .photo-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.25s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    .photo-caption {
+      padding: 12px;
+      font-size: 0.92rem;
+      color: #e9d5ff;
+    }
+
+    footer {
+      margin-top: 60px;
+      font-size: 0.95rem;
+      color: #c4b5fd;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">&times;</button>
+  <div class="lightbox-content" id="lightboxContent">
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</div>
+
+    <div class="nebula">
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+</div>
+<div class="stars" id="stars"></div>
+
+  <div class="stars" id="stars"></div>
+
+  <main class="container">
+    <h1>С днём рождения, Гаалдыр! ✨</h1>
+    <p class="subtitle">Маленькая страница словами и нашими кадрами</p>
+
+    <section class="card">
+      <h2>Мои пожелания тебе</h2>
+      <p>Пусть в этом новом году жизни всё складывается спокойно, ярко и так, как ты сама хочешь.</p>
+      <ul class="wishes">
+        <li>✨ Побольше поводов для искренней улыбки каждый день</li>
+        <li>🌙 Спокойствия, уверенности в себе и лёгких решений</li>
+        <li>🚀 Чтобы все задуманные цели и мечты сбывались вовремя</li>
+        <li>💜 Надёжных людей рядом и только тёплых моментов</li>
+        <li>🎨 Творческих идей и вдохновения для новых свершений</li>
+        <li>📚 Много книг и интересных историй</li>
+        <li>😡 Бросьте плохие привычки</li>
+      </ul>
+    </section>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('good', this)">Удачные фото</button>
+      <button class="tab-btn" onclick="showTab('bad', this)">Неудачные фото</button>
+    </div>
+
+    <!-- УДАЧНЫЕ ФОТО -->
+<section id="good" class="gallery">
+  <div class="photo-card">
+    <img src="img/1вай.jpeg" alt="Удачное фото 1" />
+    <div class="photo-caption">✨когда будет тогда будет</div>
+  </div>
+  <div class="photo-card">
+    <img src="img/3вай.jpeg" alt="Удачное фото 2" />
+    <div class="photo-caption">сизго</div>
+  </div>
+  <div class="photo-card">
+    <img src="img/4сесн7.jpeg" alt="Удачное фото 3" />
+    <div class="photo-caption">🚀мамам учун эле фотографию красиво получился</div>
+  </div>
+</section>
+
+<!-- НЕУДАЧНЫЕ ФОТО -->
+<section id="bad" class="gallery hidden">
+  <div class="photo-card">
+    <img src="img/1сесе.jpeg" alt="Неудачное фото 1" />
+    <div class="photo-caption">жашо татал эже</div>
+  </div>
+  <div class="photo-card">
+    <img src="img/2сее.jpeg" alt="Неудачное фото 2" />
+    <div class="photo-caption">хахахаахахах</div>
+  </div>
+  <div class="photo-card">
+    <img src="img/3сесе.jpeg" alt="Неудачное фото 3" />
+    <div class="photo-caption">чычтын эже</div>
+  </div>
+</section>
+
+    <footer>
+      Сделано с теплом на твой день рождения 💜
+    </footer>
+  </main>
+
+  <script>
+    // Генерация мерцающих звёзд
+    const starsContainer = document.getElementById('stars');
+    const starCount = 120;
+
+    for (let i = 0; i < starCount; i++) {
+      const star = document.createElement('div');
+      star.classList.add('star');
+      const size = Math.random() * 3 + 1;
+      star.style.width = `${size}px`;
+      star.style.height = `${size}px`;
+      star.style.left = `${Math.random() * 100}%`;
+      star.style.top = `${Math.random() * 100}%`;
+      star.style.setProperty('--duration', `${Math.random() * 3 + 2}s`);
+      star.style.setProperty('--delay', `${Math.random() * 4}s`);
+      starsContainer.appendChild(star);
+    }
+
+    // Переключение вкладок
+    function showTab(tabId, btn) {
+      document.getElementById('good').classList.add('hidden');
+      document.getElementById('bad').classList.add('hidden');
+      document.getElementById(tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
